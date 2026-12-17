@@ -1,0 +1,1 @@
+window.REGALART_CATALOGO = [];
