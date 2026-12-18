@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#25b9b2">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon-32x32.png">
+  
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta name="description" content="Descubre arreglos con globos, bouquets de dulces, regalos con peluches y cajas sorpresa de RegalArte Galería.">
+  <meta name="keywords" content="RegalArte Galería, arreglos con globos, bouquets de dulces, regalos con peluches, anchetas sorpresa, Cartagena">
+  <meta property="og:title" content="Catálogo Completo | RegalArte Galería">
+  <meta property="og:description" content="Descubre arreglos con globos, bouquets de dulces, regalos con peluches y cajas sorpresa de RegalArte Galería.">
+  <meta property="og:type" content="website">
+  <title>Catálogo Completo | RegalArte Galería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <div class="topbar">Piezas especiales · Atención personalizada · Envíos nacionales · Pedidos sobre encargo</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="index.html" aria-label="RegalArte Galería, inicio"><img class="brand-logo" src="assets/logo.webp" alt="RegalArte Galería — Tienda de detalles"></a>
+      <button class="menu-toggle" aria-label="Abrir menú" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="index.html" class="">Inicio</a>
+        <a href="catalogo.html" class="active">Catálogo</a>
+        <a href="nosotros.html" class="">Nosotros</a>
+        <a href="index.html#como-comprar">Cómo comprar</a>
+        <a href="contacto.html" class="">Contacto</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/573137013290?text=Hola%2C%20quiero%20conocer%20los%20accesorios%20y%20recordatorios%20de%20RegalArte%20Galer%C3%ADa." target="_blank" rel="noopener">WhatsApp <span>↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">Inicio</a> <span>/</span> <span>Catálogo</span></div>
+        <div class="eyebrow">Regalos hechos para emocionar</div>
+        <h1>Un detalle que se vuelve <em>inolvidable.</em></h1>
+        <p>Explora nuestras ideas de regalo: arreglos con globos, bouquets de dulces, peluches y cajas sorpresa. Cada creación se prepara con cariño y puede personalizarse para tu ocasión.</p>
+      </div>
+    </section>
+
+    <section class="catalog-section">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <div class="catalog-controls-top">
+            <div class="filter-tabs" role="tablist" aria-label="Filtrar catálogo por categoría"></div>
+            <div class="search-box">
+              <span>⌕</span>
+              <input type="search" id="catalog-search" placeholder="Buscar un regalo o una categoría..." aria-label="Buscar en el catálogo">
+            </div>
+          </div>
+          <div class="catalog-status">
+            <span id="catalog-status-text">Estamos preparando la nueva colección...</span>
+            <span>Consulta cada idea y personaliza tu regalo por WhatsApp</span>
+          </div>
+        </div>
+
+        <div class="catalog-grid" id="catalog-grid"></div>
+
+        <div class="admin-footer-bar">
+          <button type="button" class="admin-discreet-btn" id="open-admin-panel-btn">panel de administracion</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal Panel de Administración (Contraseña: 313162126) -->
+  <div class="admin-modal" id="admin-panel-modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Panel de administración">
+    <div class="admin-panel">
+      <div class="admin-panel-header">
+        <h2>Panel de administración</h2>
+        <button type="button" class="admin-close-btn" id="close-admin-panel-btn" aria-label="Cerrar panel de administración">×</button>
+      </div>
+
+      <!-- Paso 1: Contraseña -->
+      <div id="admin-auth-step">
+        <form id="admin-auth-form">
+          <div class="admin-field">
+            <label for="admin-password-input">Contraseña de acceso</label>
+            <input type="password" id="admin-password-input" placeholder="Ingresa la contraseña" autocomplete="current-password" required>
+          </div>
+          <button type="submit" class="admin-submit-btn">Ingresar al panel</button>
+          <div class="admin-feedback error" id="admin-auth-error">Contraseña incorrecta. Intenta de nuevo.</div>
+        </form>
+      </div>
+
+      <!-- Paso 2: Pestañas Categorías y Productos -->
+      <div id="admin-dashboard-step" style="display: none;">
+        <div class="admin-tabs" role="tablist">
+          <button type="button" class="admin-tab-btn active" data-admin-tab="admin-sec-categorias">Categorías</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="admin-sec-productos">Productos</button>
+          <button type="button" class="admin-tab-btn" data-admin-tab="admin-sec-catalogo">Catálogo</button>
+        </div>
+
+        <!-- Apartado 1: Categorías -->
+        <div class="admin-section active" id="admin-sec-categorias">
+          <form id="admin-category-form">
+            <div class="admin-field">
+              <label for="admin-cat-name">Nombre de la nueva categoría</label>
+              <input type="text" id="admin-cat-name" placeholder="Ej. Llaveros artesanales" required>
+            </div>
+            <button type="submit" class="admin-submit-btn">Crear y añadir categoría</button>
+          </form>
+          <div class="admin-cat-list">
+            <h4>Categorías activas en el catálogo</h4>
+            <div class="admin-cat-tags" id="admin-active-categories"></div>
+          </div>
+        </div>
+
+        <!-- Apartado 2: Productos -->
+        <div class="admin-section" id="admin-sec-productos">
+          <form id="admin-product-form">
+            <div class="admin-field">
+              <label for="admin-prod-title">Nombre o título del producto</label>
+              <input type="text" id="admin-prod-title" placeholder="Ej. Recordatorio bautizo dorado" required>
+            </div>
+            <div class="admin-field">
+              <label for="admin-prod-code">Referencia (opcional)</label>
+              <input type="text" id="admin-prod-code" placeholder="Ej. Ref. 91">
+            </div>
+            <div class="admin-field">
+              <label for="admin-prod-category">Categoría</label>
+              <select id="admin-prod-category" required></select>
+            </div>
+            <div class="admin-field">
+              <label for="admin-prod-image-file">Subir imagen (JPG, PNG, WEBP)</label>
+              <input type="file" id="admin-prod-image-file" accept="image/*">
+            </div>
+            <div class="admin-field">
+              <label for="admin-prod-image-url">O ruta / enlace de imagen</label>
+              <input type="text" id="admin-prod-image-url" placeholder="assets/coleccion-regalart.webp">
+            </div>
+            <div class="admin-field">
+              <label for="admin-prod-desc">Descripción</label>
+              <textarea id="admin-prod-desc" rows="2" placeholder="Detalle artesanal sobre encargo..."></textarea>
+            </div>
+            <button type="submit" class="admin-submit-btn">Añadir producto al catálogo</button>
+          </form>
+        </div>
+
+        <!-- Apartado 3: Catálogo (1. Categorías y 2. Productos) -->
+        <div class="admin-section" id="admin-sec-catalogo">
+          <div class="admin-subblock">
+            <h3 class="admin-subblock-title">1. Categorías</h3>
+            <div class="admin-manage-list" id="admin-manage-categories-list"></div>
+            <div class="admin-edit-box" id="admin-edit-cat-box" style="display: none;">
+              <div class="admin-field" style="margin-bottom: 8px;">
+                <label for="admin-edit-cat-input">Editar nombre de categoría</label>
+                <input type="text" id="admin-edit-cat-input">
+              </div>
+              <div class="admin-edit-actions">
+                <button type="button" class="admin-submit-btn" id="admin-save-cat-btn" style="padding: 9px 12px;">Guardar cambios</button>
+                <button type="button" class="admin-secondary-btn" id="admin-cancel-cat-btn">Cancelar</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-subblock">
+            <h3 class="admin-subblock-title">2. Productos</h3>
+            <input type="search" id="admin-manage-prod-ref-search" class="admin-search-input" placeholder="Buscar producto por referencia (ej. 01, 14, Ref. 75)..." aria-label="Buscar producto por referencia">
+            <select id="admin-manage-prod-filter" class="admin-filter-select" aria-label="Filtrar productos por categoría"></select>
+            <div class="admin-manage-list" id="admin-manage-products-list"></div>
+            <div class="admin-edit-box" id="admin-edit-prod-box" style="display: none;">
+              <div class="admin-field" style="margin-bottom: 8px;">
+                <label for="admin-edit-prod-title">Nombre del producto</label>
+                <input type="text" id="admin-edit-prod-title">
+              </div>
+              <div class="admin-field" style="margin-bottom: 8px;">
+                <label for="admin-edit-prod-code">Referencia</label>
+                <input type="text" id="admin-edit-prod-code">
+              </div>
+              <div class="admin-field" style="margin-bottom: 8px;">
+                <label for="admin-edit-prod-cat">Categoría</label>
+                <select id="admin-edit-prod-cat"></select>
+              </div>
+              <div class="admin-field" style="margin-bottom: 8px;">
+                <label for="admin-edit-prod-desc">Descripción</label>
+                <textarea id="admin-edit-prod-desc" rows="2"></textarea>
+              </div>
+              <div class="admin-edit-actions">
+                <button type="button" class="admin-submit-btn" id="admin-save-prod-btn" style="padding: 9px 12px;">Guardar producto</button>
+                <button type="button" class="admin-secondary-btn" id="admin-cancel-prod-btn">Cancelar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="admin-feedback" id="admin-status-feedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox para vista detallada de productos -->
+  <div class="lightbox" id="product-lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalle del diseño">
+    <div class="lightbox-dialog">
+      <button type="button" class="lightbox-close" data-lb-close aria-label="Cerrar vista detallada">×</button>
+      <div class="lightbox-media">
+        <button type="button" class="lightbox-nav lightbox-prev" data-lb-prev aria-label="Pieza anterior">‹</button>
+        <img data-lb-img src="" alt="">
+        <button type="button" class="lightbox-nav lightbox-next" data-lb-next aria-label="Siguiente pieza">›</button>
+      </div>
+      <div class="lightbox-info">
+        <span class="product-cat" data-lb-cat>Categoría</span>
+        <div style="font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: #8c7b65; margin-bottom: 6px;" data-lb-ref>Ref.</div>
+        <h3 style="font: 500 2rem/1.08 var(--serif); margin: 0 0 14px;" data-lb-title>Título</h3>
+        <p style="color: #6f665c; font-size: 0.9rem; margin: 0 0 18px;" data-lb-desc>Descripción</p>
+        <div style="background: #f5eee4; border-left: 3px solid var(--gold); padding: 12px 14px; font-size: 0.8rem; color: #5f554a; margin-bottom: 22px;">
+          Trabajo artesanal sobre encargo. Consulta disponibilidad y personalización directamente por WhatsApp.
+        </div>
+        <a class="btn" data-lb-wa href="https://wa.me/573137013290" target="_blank" rel="noopener">Consultar esta pieza por WhatsApp ↗</a>
+        <div style="margin-top: 16px; font-size: 0.74rem; color: #8d857c;" data-lb-counter></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html"><img src="assets/logo.webp" alt="RegalArte Galería — Tienda de detalles"></a>
+          <p>Arreglos con globos, bouquets de dulces, regalos con peluches y cajas sorpresa creados para celebrar y sorprender.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navegación</h4>
+          <a href="index.html">Inicio</a>
+          <a href="catalogo.html">Catálogo completo</a>
+          <a href="nosotros.html">Nosotros</a>
+          <a href="index.html#como-comprar">Cómo comprar</a>
+          <a href="contacto.html">Contacto</a>
+        </div>
+        <div class="footer-col">
+          <h4>Líneas de producto</h4>
+          <a href="catalogo.html?categoria=arreglos-con-globos">Arreglos con globos</a>
+          <a href="catalogo.html?categoria=bouquets-de-dulces">Bouquets de dulces</a>
+          <a href="catalogo.html?categoria=regalos-con-peluches">Regalos con peluches</a>
+          <a href="catalogo.html?categoria=cajas-y-anchetas">Cajas y anchetas sorpresa</a>
+        </div>
+        <div class="footer-col">
+          <h4>Conecta con nosotros</h4>
+          <a href="https://wa.me/573137013290" target="_blank" rel="noopener">WhatsApp · 313 701 3290</a>
+          <a href="https://www.instagram.com/regalart2026/" target="_blank" rel="noopener">Instagram · @regalart2026</a>
+          <a href="https://www.google.com/maps/search/?api=1&query=Torres%2C%20carrera%2015%20%2336-32%2C%20Cartagena%2C%20Colombia" target="_blank" rel="noopener">Torres, carrera 15 #36-32 · Cartagena</a>
+        </div>
+      </div>
+      <div class="copyright">
+        <span>© <span data-year></span> RegalArte Galería. Todos los derechos reservados.</span>
+        <span>La elegancia está en cada detalle.</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/573137013290?text=Hola%2C%20quiero%20informaci%C3%B3n%20de%20RegalArte%20Galer%C3%ADa%20Accesorios." target="_blank" rel="noopener" aria-label="Contactar a RegalArte Galería por WhatsApp">✆</a>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js" defer></script>
+  <script src="assets/js/catalogo-data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>
